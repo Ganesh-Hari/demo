@@ -1,0 +1,39 @@
+version: '3.8'
+services:
+  spark-master:
+    image: bitnami/spark:3.4.1
+    environment:
+      - SPARK_MODE=master
+    ports:
+      - 8080:8080
+      - 7077:7077
+    volumes:
+      - ./app:/opt/app
+      - ./data:/opt/data
+      - ./output:/opt/output
+
+
+spark-worker:
+  image: bitnami/spark:3.4.1
+  environment:
+    - SPARK_MODE=worker
+    - SPARK_MASTER_URL=spark://spark-master:7077
+  depends_on:
+    - spark-master
+  volumes:
+    - ./app:/opt/src
+    - ./data:/opt/resources
+    - ./output:/opt/output
+
+
+job:
+  build: ./app
+  depends_on:
+    - spark-master
+    - spark-worker
+  environment:
+    - SPARK_MASTER_URL=spark://spark-master:7077
+  volumes:
+    - ./data:/opt/resources
+    - ./output:/opt/output
+  command: ["/opt/run.sh"]
