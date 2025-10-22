@@ -52,5 +52,5 @@ if __name__ == "__main__":
 
     logger.info("Writing to output.xlsx")
     Exec.df_writer()
-    time.sleep(3)
+    time.sleep(2)
     logger.info("Job Completed. Please check output.xlsx")

@@ -3,7 +3,7 @@ import logging
 import os
 
 import pandas as pd
-
+import numpy as np
 logging.basicConfig(filename="job.log", format='%(asctime)s %(message)s', filemode='w')
 logger = logging.getLogger("Survey Wrapper")
 logger.setLevel(logging.DEBUG)
@@ -29,6 +29,8 @@ class Execute:
     @staticmethod
     def generate_unique_id(df, col_1, col_2):
         logger.info("Generating Unique Id")
+        df[col_2] = df[col_2].apply(np.int64)
+        df[col_2] = df[col_2].fillna(value=100)
         df['unique_id'] = df[col_1] + df['Batch'] + df[col_2].astype(str)
         df['unique_id'] = df['unique_id'].str.lower()
 
